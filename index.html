@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aashadeep Computers – MCQ Quiz</title>
+<style>
+  :root{
+    --bg:#0f172a;       /* slate-900 */
+    --card:#111827;     /* gray-900  */
+    --muted:#94a3b8;    /* slate-400 */
+    --accent:#22c55e;   /* green-500 */
+    --accent-2:#3b82f6; /* blue-500  */
+    --danger:#ef4444;   /* red-500   */
+    --text:#e5e7eb;     /* gray-200  */
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:linear-gradient(180deg,#0b1225,#0f172a);color:var(--text);
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+    min-height:100svh;display:flex;flex-direction:column;align-items:center
+  }
+  header{
+    width:100%;max-width:900px;margin:0 auto
+  }
+  .banner{
+    width:100%;aspect-ratio:16/5;object-fit:cover;display:block
+  }
+  .wrap{
+    width:100%;max-width:900px;padding:16px
+  }
+  .card{
+    background:rgba(17,24,39,0.8);backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)
+  }
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .col{flex:1 1 280px}
+  h1,h2,h3{margin:10px 0 8px}
+  .muted{color:var(--muted);font-size:.95rem}
+  input,button,select{
+    font:inherit;color:inherit
+  }
+  input[type="text"],input[type="tel"]{
+    width:100%;padding:12px 14px;border-radius:12px;border:1px solid #273248;
+    background:#0b1225;color:var(--text);outline:none
+  }
+  input::placeholder{color:#64748b}
+  .btn{
+    border:0;border-radius:12px;padding:12px 16px;cursor:pointer;
+    background:var(--accent-2);color:white;font-weight:600
+  }
+  .btn.secondary{background:#1f2937}
+  .btn.success{background:var(--accent)}
+  .btn.danger{background:var(--danger)}
+  .btn:disabled{opacity:.6;cursor:not-allowed}
+  .space{height:12px}
+  .center{text-align:center}
+  .tag{display:inline-block;padding:4px 10px;border-radius:999px;background:#0b1225;border:1px solid #24314a}
+  .progress{
+    width:100%;height:10px;background:#0b1225;border-radius:999px;overflow:hidden;border:1px solid #24314a
+  }
+  .bar{height:100%;background:linear-gradient(90deg,var(--accent),#14b8a6);width:0%}
+  .qbox{margin-top:8px}
+  .opt{
+    border:1px solid #273248;border-radius:12px;padding:10px 12px;margin:10px 0;display:flex;gap:10px;align-items:flex-start;
+    background:#0b1225;cursor:pointer
+  }
+  .opt input{margin-top:4px}
+  .footer-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{border-bottom:1px solid #273248;padding:10px;text-align:left}
+  tr.highlight{background:rgba(34,197,94,0.08)}
+  .tabs{display:flex;gap:8px;margin:10px 0 0}
+  .tab{padding:10px 12px;border-radius:10px;border:1px solid #24314a;background:#0b1225;cursor:pointer}
+  .tab.active{background:var(--accent-2);color:#fff;border-color:transparent}
+  .hide{display:none}
+  .note{font-size:.9rem;border-left:4px solid #24314a;padding:8px 12px;background:#0b1225;border-radius:10px}
+  @media (max-width:480px){
+    .footer-nav{gap:8px}
+    .btn{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <img class="banner" src="banner.jpg" alt="Aashadeep Computers – Quiz" />
+  </header>
+
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" data-tab="quizTab">Quiz</button>
+      <button class="tab" data-tab="leaderboardTab">Leaderboard</button>
+      <button class="tab" data-tab="aboutTab">About</button>
+    </div>
+
+    <!-- LOGIN -->
+    <section id="loginCard" class="card" style="margin-top:12px;">
+      <h2>Login</h2>
+      <p class="muted">Enter your name and mobile number to start the quiz. (No OTP)</p>
+      <div class="row">
+        <div class="col">
+          <label>Name</label>
+          <input id="nameInput" type="text" placeholder="e.g., Rajendra Patil" maxlength="50" />
+        </div>
+        <div class="col">
+          <label>Mobile</label>
+          <input id="mobileInput" type="tel" placeholder="10-digit mobile" inputmode="numeric" maxlength="10" />
+        </div>
+      </div>
+      <div class="space"></div>
+      <div class="row">
+        <button id="saveLoginBtn" class="btn">Save & Continue</button>
+        <button id="logoutBtn" class="btn secondary hide">Logout</button>
+      </div>
+      <div class="space"></div>
+      <div id="loginMsg" class="muted"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quizTab" class="card" style="margin-top:12px;">
+      <div id="quizNotReady">
+        <h2>Ready for 10 Questions?</h2>
+        <p class="muted">We’ll pick 10 random questions out of your pool. One question at a time.</p>
+        <button id="startQuizBtn" class="btn success">Start Quiz</button>
+      </div>
+
+      <div id="quizUI" class="hide">
+        <div class="row" style="align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div><span class="tag" id="whoami">Guest</span></div>
+          <div class="tag" id="counterTag">Q 1 / 10</div>
+        </div>
+        <div class="progress"><div class="bar" id="progressBar"></div></div>
+        <div class="qbox">
+          <h3 id="qText">Question text</h3>
+          <div id="opts"></div>
+        </div>
+        <div class="footer-nav">
+          <button id="prevBtn" class="btn secondary">⟵ Previous</button>
+          <button id="nextBtn" class="btn">Next ⟶</button>
+          <button id="submitBtn" class="btn success hide">Submit</button>
+        </div>
+      </div>
+
+      <div id="resultUI" class="hide">
+        <h2>Your Result</h2>
+        <p class="muted">Score: <b id="scoreOut">0</b> / <span id="totalOut">10</span></p>
+        <div class="row">
+          <button id="saveScoreBtn" class="btn success">Save Score & View Leaderboard</button>
+          <button id="retryBtn" class="btn">Try Again</button>
+        </div>
+        <div class="space"></div>
+        <div id="saveMsg" class="muted"></div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboardTab" class="card hide" style="margin-top:12px;">
+      <h2>Leaderboard (Top 20 – Best Scores)</h2>
+      <p class="muted">Your best score is highlighted when logged in.</p>
+      <table id="boardTable">
+        <thead><tr><th>#</th><th>Name</th><th>Mobile</th><th>Best</th><th>Attempts</th><th>Updated</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="space"></div>
+      <button id="refreshBoardBtn" class="btn secondary">Refresh Leaderboard</button>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="aboutTab" class="card hide" style="margin-top:12px;">
+      <h2>About this Quiz</h2>
+      <p>This quiz is by <b>Aashadeep Computers</b>. You can attempt unlimited times. Each correct answer = 1 point.</p>
+      <div class="note">
+        <b>Privacy note:</b> We store your name, mobile number, and scores to show the leaderboard. If you'd like your data removed, contact the site admin.
+      </div>
+    </section>
+  </div>
+
+  <!-- ✅ Replace with your Firebase config -->
+  <script type="module">
+  // Firebase ESM via CDN (works without bundler)
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, updateDoc, serverTimestamp,
+    collection, addDoc, query, orderBy, limit, getDocs
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // 🔧 Correct config for *chhaya-quiz* (note storageBucket ends with appspot.com)
+  const firebaseConfig = {
+    apiKey: "AIzaSyDa2AC0mKYeGv22Gto3qJTO86GCx-_W2bQ",
+    authDomain: "chhaya-quiz.firebaseapp.com",
+    projectId: "chhaya-quiz",
+    storageBucket: "chhaya-quiz.appspot.com",     // <-- FIXED
+    messagingSenderId: "806303355908",
+    appId: "1:806303355908:web:d7dfb9e96f28303ddc5151",
+    // measurementId is optional; omit or add via analytics CDN if needed
+  };
+
+  // Init
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+
+  /// ====== QUESTION BANK (you can keep adding your questions) ======
+  const QUESTIONS = [
+ {"id": 1, "q": "संत तुकाराम महाराज यांचा 'कळा ह्या अपार' हा अभंग कोणत्या प्रकारात आहे ?", "options": ["संत सोपानदेव", "संत तुकाराम", "संत रोहिदास", "संत चोखामेळा"], "answer": 1},
+ {"id": 2, "q": "गणपतीला मुख्यत: काय म्हटले जाते ?", "options": ["जयदेव", "गणपती", "ब्रम्हदेव", "सावता"], "answer": 1},
+ {"id": 3, "q": "प्रत्येक नर्तनातील प्रमुख घटकास प्रमुखाचा काय म्हणतात ?", "options": ["निरंग", "सहगाय", "नर्तन", "प्रधान"], "answer": 3},
+ {"id": 4, "q": "चिपळ्या वाजविताना निवांतपणे बसल्यावर ओंकार उच्चारण कोणाचा आहे ?", "options": ["संत नामदेव", "संत तुकाराम", "संत एकनाथ", "संत सोपानदेव"], "answer": 0},
+ {"id": 5, "q": "गणपतीला कोणता गुण सर्वात जास्त प्रिय आहे ?", "options": ["अहिंसा", "सत्य", "करुणा", "शांती"], "answer": 2},
+ {"id": 6, "q": "गणपतीच्या आवडत्या रंगाचे वर्णन काय आहे ?", "options": ["निळा", "पिवळा", "लाल", "हिरवा"], "answer": 2},
+ {"id": 7, "q": "'एकदंता' म्हणजे कोण ?", "options": ["गणपती", "शंकर", "कार्तिकेय", "विष्णु"], "answer": 0},
+ {"id": 8, "q": "गणपतीच्या उपासनेतील महत्त्वाचा मंत्र कोणता ?", "options": ["ओंकार", "नम: शिवाय", "हरे राम", "श्रीराम जय राम"], "answer": 0},
+ {"id": 9, "q": "गणपतीचे वाहन कोणते आहे ?", "options": ["सिंह", "उंदीर", "मोर", "वाघ"], "answer": 1},
+ {"id": 10, "q": "गणपतीला कोणते नांव प्रिय आहे ?", "options": ["सिद्धिविनायक", "विघ्नहर्ता", "गजानन", "सर्व"], "answer": 3},
+ {"id": 11, "q": "गणपतीच्या जन्माचे कारण काय आहे ?", "options": ["शंकराने निर्माण केला", "पार्वतीच्या अंगातील मळापासून", "ब्रह्मदेवाने निर्माण केला", "विष्णूंनी निर्माण केला"], "answer": 1},
+ {"id": 12, "q": "गणपतीला दिसणारे मुख्य माध्यम कोणते ?", "options": ["कीर्ती", "धन", "आयुष्य", "समृद्धी"], "answer": 0},
+ {"id": 13, "q": "गणपतीच्या तोंडाचे रूप काय आहे ?", "options": ["हत्तीचे", "बैलाचे", "घोड्याचे", "वाघाचे"], "answer": 0},
+ {"id": 14, "q": "गणपतीचा आवडता फुल कोणते आहे ?", "options": ["दुर्वा", "जाई", "शेवंती", "कमळ"], "answer": 0},
+ {"id": 15, "q": "गणपतीस कोणती मिठाई प्रिय आहे ?", "options": ["मोदक", "पेढे", "लाडू", "जिलबी"], "answer": 0},
+ {"id": 16, "q": "गणपतीस 'गणाधिप' कोण म्हणतात ?", "options": ["ऋषी", "ब्रह्मदेव", "शंकर", "विष्णु"], "answer": 2},
+ {"id": 17, "q": "गणपतीला प्रथम पूज्य का मानले जाते ?", "options": ["तो विघ्नहर्ता आहे", "तो ब्रह्मस्वरुप आहे", "तो ज्ञानाचा अधिपती आहे", "तो शंकराचा पुत्र आहे"], "answer": 0},
+ {"id": 18, "q": "गणपतीस 'लंबोदर' का म्हणतात ?", "options": ["त्याचे पोट मोठे आहे", "त्याचे रूप सुंदर आहे", "तो मोठा आहे", "त्याचा मान मोठा आहे"], "answer": 0},
+ {"id": 19, "q": "गणपतीच्या 'दंतकथा'मध्ये कोणते फळ आढळते ?", "options": ["आंबा", "नारळ", "सीताफळ", "केळी"], "answer": 1},
+ {"id": 20, "q": "गणपतीस कोणते नांव फार प्रिय आहे ?", "options": ["गणनायक", "गजानन", "विनायक", "सर्व"], "answer": 3},
+ {"id": 21, "q": "गणपतीचा प्रिय पदार्थ कोणता आहे ?", "options": ["अपूप", "मोदक", "लाडू", "पेढा"], "answer": 1},
+ {"id": 22, "q": "गणपतीला आवडलेला पदार्थ कोणता ?", "options": ["लाडू", "मोदक", "पेढा", "जिलबी"], "answer": 1},
+ {"id": 23, "q": "गणपतीच्या हातातील शस्त्र कोणते आहे ?", "options": ["परशु", "त्रिशुळ", "गदा", "शंख"], "answer": 0},
+ {"id": 24, "q": "गणपतीच्या हातातील दुसरे शस्त्र कोणते आहे ?", "options": ["अंकुश", "गदा", "तलवार", "त्रिशुळ"], "answer": 0},
+ {"id": 25, "q": "गणपतीला किती दात आहेत ?", "options": ["दोन", "एक", "तीन", "चार"], "answer": 1},
+ {"id": 26, "q": "'एकदंता' या नावाने कोण प्रसिद्ध आहे ?", "options": ["गणपती", "शंकर", "विष्णु", "कार्तिकेय"], "answer": 0},
+ {"id": 27, "q": "गणपतीला कोणते पेय प्रिय आहे ?", "options": ["दूध", "रस", "मध", "पाणी"], "answer": 0},
+ {"id": 28, "q": "गणपतीस कोणते अन्न प्रिय आहे ?", "options": ["केळी", "ऊस", "द्राक्षे", "मोदक"], "answer": 3},
+ {"id": 29, "q": "गणपतीचा वास करण्यासाठी वापरले जाणारे धूप कोणते ?", "options": ["अगरबत्ती", "धुपाचे कप", "धुपाचे शेंग", "कापूर"], "answer": 3},
+ {"id": 30, "q": "गणपतीस कोणता गंध प्रिय आहे ?", "options": ["चंदन", "केशर", "अगर", "गुलाब"], "answer": 0},
+ {"id": 31, "q": "गणपतीला फुले वाहताना कोणते फुल प्रिय आहे ?", "options": ["दुर्वा", "कमळ", "मोगरा", "जाई"], "answer": 0},
+ {"id": 34, "q": "हरिताल व्रत करणाऱ्या स्त्रियांना वाहण्याचे व्रत कोणते ?", "options": ["अनसूया", "उमा", "आयुष", "कुजा"], "answer": 0},
+ {"id": 35, "q": "गणपतीची संख्या किती आहे ?", "options": ["चार", "दोन", "पाच", "सोळा"], "answer": 3},
+ {"id": 36, "q": "'सिद्धिविनायक ...' या अभंगाचे रचनाकार कोण ?", "options": ["तुकाराम", "सोपानदेव", "ज्ञानेश्वर", "चोखामेळा"], "answer": 0},
+ {"id": 37, "q": "ऋग्वेद, यजुर्वेद, साम, अथर्व, या वेदांचा वर्गीकरण करणारे कोण ?", "options": ["व्यास", "वसिष्ठ", "वाल्मिकी", "पराशर"], "answer": 0},
+ {"id": 38, "q": "गणपतीला कोणत्या दिशेने दर्शन केले जाते ?", "options": ["पश्चिम", "दक्षिण", "उत्तर", "पूर्व"], "answer": 3},
+ {"id": 39, "q": "कर्मकांडातला हरीताचा काय अर्थ आहे ?", "options": ["गणपती", "यज्ञ", "व्रत", "बलि"], "answer": 1},
+ {"id": 40, "q": "अष्टविनायकातील प्रमुख परिक्रमेतील प्रथम गणपती कोणते आहे ?", "options": ["मोरेश्वर", "सिद्धिविनायक", "चिंचवड", "राजवाडा"], "answer": 0},
+ {"id": 41, "q": "गणपतीच्या वाहनाला काय म्हणतात ?", "options": ["उंदीर", "सिंह", "हत्ती", "वाघ"], "answer": 0},
+ {"id": 42, "q": "गणपतीस सादर केलेल्या स्तोत्राचा कवी कोण आहे ?", "options": ["वाल्मिकी", "वेदव्यास", "तुलसीदास", "संत ज्ञानेश्वर"], "answer": 1},
+ {"id": 43, "q": "'गणपती अथर्वशीर्ष' हे कोणत्या ऋषींनी रचले आहे ?", "options": ["व्यास", "अंगिरस", "वसिष्ठ", "गौतम"], "answer": 1},
+ {"id": 44, "q": "गणपतीच्या मूळ रूपाचे स्वरुप काय आहे ?", "options": ["हत्तीचे शिर", "बैलाचे शिर", "सिंहाचे शिर", "वाघाचे शिर"], "answer": 0},
+ {"id": 45, "q": "गणपतीच्या हातातील शस्त्राचे नाव काय आहे ?", "options": ["अंकुश", "परशु", "गदा", "तलवार"], "answer": 0},
+ {"id": 46, "q": "गणपतीला कोणते अर्पण प्रिय आहे ?", "options": ["मोदक", "दुर्वा", "लाडू", "पेढा"], "answer": 0},
+ {"id": 47, "q": "गणपतीच्या उत्सवाची सुरुवात कोणाने केली ?", "options": ["लोकमान्य टिळक", "महात्मा गांधी", "नेहरू", "सावरकर"], "answer": 0},
+ {"id": 48, "q": "गणपतीस 'गजानन' का म्हणतात ?", "options": ["त्याचे रूप हत्तीप्रमाणे आहे", "त्याला गज आवडतात", "तो हत्तीवर बसतो", "त्याचा मान मोठा आहे"], "answer": 0},
+ {"id": 49, "q": "गणपतीच्या पूजेत वापरले जाणारे मुख्य पान कोणते ?", "options": ["बेल", "आंबा", "तुळस", "दुर्वा"], "answer": 1},
+ {"id": 50, "q": "गणपतीचा रंग कोणता ?", "options": ["लाल", "काळा", "पिवळा", "हिरवा"], "answer": 0},
+];
+  const QUIZ_COUNT = 10;
+
+  // ====== Helpers ======
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const shuffle = (a)=>{ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a};
+  const clamp = (n,min,max)=>Math.max(min,Math.min(max,n));
+
+  // ====== State ======
+  let user = {name:"",mobile:""};
+  let picked = [], index = 0, answers = [], score = 0;
+
+  // ====== Tabs ======
+  $$(".tab").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      $$(".tab").forEach(b=>b.classList.remove("active"));
+      btn.classList.add("active");
+      ["quizTab","leaderboardTab","aboutTab"].forEach(id=>{
+        const el = $("#"+id);
+        if(btn.dataset.tab===id) el.classList.remove("hide"); else el.classList.add("hide");
+      });
+      if(btn.dataset.tab==="leaderboardTab"){ loadLeaderboard(); }
+    });
+  });
+
+  // ====== Login ======
+  const nameInput   = $("#nameInput");
+  const mobileInput = $("#mobileInput");
+  const saveLoginBtn= $("#saveLoginBtn");
+  const logoutBtn   = $("#logoutBtn");
+  const loginMsg    = $("#loginMsg");
+
+  function loadSavedLogin(){
+    const saved = localStorage.getItem("quiz_user");
+    if(saved){
+      user = JSON.parse(saved);
+      nameInput.value = user.name || "";
+      mobileInput.value = user.mobile || "";
+      $("#whoami").textContent = `${user.name || "Guest"} (${user.mobile||""})`;
+      logoutBtn.classList.remove("hide");
+      loginMsg.textContent = "Logged in. You can start the quiz.";
+    }
+  }
+  loadSavedLogin();
+
+  // Start quiz immediately after Save & Continue
+  saveLoginBtn.addEventListener("click", ()=>{
+    const name = (nameInput.value||"").trim();
+    const mob  = (mobileInput.value||"").trim();
+    if(name.length < 2){ loginMsg.textContent = "Please enter a valid name."; return }
+    if(!/^\d{10}$/.test(mob)){ loginMsg.textContent = "Enter a 10-digit mobile number."; return }
+    user = {name, mobile: mob};
+    localStorage.setItem("quiz_user", JSON.stringify(user));
+    $("#whoami").textContent = `${name} (${mob})`;
+    document.getElementById("loginCard").classList.add("hide");
+    document.getElementById("quizNotReady").classList.add("hide");
+    beginQuiz();
+  });
+
+  logoutBtn.addEventListener("click", ()=>{
+    localStorage.removeItem("quiz_user");
+    user = {name:"",mobile:""};
+    nameInput.value=""; mobileInput.value="";
+    $("#whoami").textContent = "Guest";
+    loginMsg.textContent = "Logged out.";
+    logoutBtn.classList.add("hide");
+  });
+
+  // ====== Quiz logic ======
+  const quizNotReady = $("#quizNotReady");
+  const quizUI = $("#quizUI");
+  const resultUI = $("#resultUI");
+  const qText = $("#qText");
+  const opts  = $("#opts");
+  const counterTag = $("#counterTag");
+  const progressBar = $("#progressBar");
+  const prevBtn = $("#prevBtn");
+  const nextBtn = $("#nextBtn");
+  const submitBtn = $("#submitBtn");
+  const startBtn = $("#startQuizBtn");
+
+  startBtn.addEventListener("click", ()=>{
+    if(!user.mobile || !/^\d{10}$/.test(user.mobile)){
+      loginMsg.textContent = "Please login first with a valid 10-digit mobile.";
+      $(".tab[data-tab='quizTab']").click();
+      return;
+    }
+    if(QUESTIONS.length < QUIZ_COUNT){
+      alert(`You have only ${QUESTIONS.length} questions. Please add at least ${QUIZ_COUNT}.`);
+      return;
+    }
+    beginQuiz();
+  });
+
+  function beginQuiz(){
+    picked = shuffle(QUESTIONS).slice(0, QUIZ_COUNT).map(q=>{
+      const idx = Array.from({length:q.options.length}, (_,i)=>i);
+      const sh  = shuffle(idx);
+      return { ...q, options: sh.map(i=>q.options[i]), answer: sh.indexOf(q.answer) };
+    });
+    index = 0; answers = Array(QUIZ_COUNT).fill(null); score = 0;
+    quizNotReady.classList.add("hide");
+    resultUI.classList.add("hide");
+    quizUI.classList.remove("hide");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const q = picked[index];
+    counterTag.textContent = `Q ${index+1} / ${QUIZ_COUNT}`;
+    progressBar.style.width = `${(index/QUIZ_COUNT)*100}%`;
+    qText.textContent = q.q;
+    opts.innerHTML = "";
+    q.options.forEach((opt, i)=>{
+      const label = document.createElement("label");
+      label.className = "opt";
+      label.innerHTML = `<input type="radio" name="q${index}" ${answers[index]===i?'checked':''} /><div>${opt}</div>`;
+      label.addEventListener("click",()=>{ answers[index]=i; });
+      opts.appendChild(label);
+    });
+    prevBtn.disabled = index===0;
+    nextBtn.classList.toggle("hide", index === QUIZ_COUNT-1);
+    submitBtn.classList.toggle("hide", index !== QUIZ_COUNT-1);
+  }
+
+  prevBtn.addEventListener("click", ()=>{ index = clamp(index-1, 0, QUIZ_COUNT-1); renderQuestion(); });
+  nextBtn.addEventListener("click", ()=>{ if(answers[index]===null){ alert("Please select an option."); return; } index = clamp(index+1, 0, QUIZ_COUNT-1); renderQuestion(); });
+
+  submitBtn.addEventListener("click", ()=>{
+    if(answers[index]===null){ alert("Please select an option."); return; }
+    score = answers.reduce((acc,ans,i)=> acc + (ans===picked[i].answer ? 1 : 0), 0);
+    $("#scoreOut").textContent = score;
+    $("#totalOut").textContent = QUIZ_COUNT;
+    quizUI.classList.add("hide");
+    resultUI.classList.remove("hide");
+  });
+
+  $("#retryBtn").addEventListener("click", beginQuiz);
+
+  // ====== Save score + Leaderboard ======
+  const saveScoreBtn = $("#saveScoreBtn");
+  const saveMsg = $("#saveMsg");
+
+  saveScoreBtn.addEventListener("click", async ()=>{
+    if(!user.mobile){ saveMsg.textContent = "Please login first."; return; }
+    saveMsg.textContent = "Saving...";
+    try{
+      const ref = doc(db, "users", user.mobile);
+      const snap = await getDoc(ref);
+      const now = serverTimestamp();
+      if(!snap.exists()){
+        await setDoc(ref, { name:user.name, mobile:user.mobile, bestScore:score, lastScore:score, attempts:1, updatedAt:now });
+      }else{
+        const data = snap.data();
+        await updateDoc(ref, {
+          name:user.name,
+          lastScore:score,
+          bestScore: Math.max(data.bestScore||0, score),
+          attempts: (data.attempts||0) + 1,
+          updatedAt: now
+        });
+      }
+      await addDoc(collection(db, "users", user.mobile, "attempts"), { score, total:QUIZ_COUNT, when:new Date().toISOString() });
+      saveMsg.textContent = "Saved! Opening leaderboard…";
+      document.querySelector('.tab[data-tab="leaderboardTab"]').click();
+      loadLeaderboard();
+    }catch(err){
+      console.error(err);
+      saveMsg.textContent = "Error saving score. Check Firebase config & Firestore Rules.";
+    }
+  });
+
+  async function loadLeaderboard(){
+    const tbody = $("#boardTable tbody");
+    tbody.innerHTML = "<tr><td colspan='6'>Loading…</td></tr>";
+    try{
+      const snap = await getDocs(query(collection(db,"users"), orderBy("bestScore","desc"), limit(20)));
+      tbody.innerHTML = "";
+      let i=0;
+      snap.forEach(docu=>{
+        const d = docu.data(); i++;
+        const tr = document.createElement("tr");
+        if(d.mobile === user.mobile) tr.classList.add("highlight");
+        const dateStr = (d.updatedAt && d.updatedAt.toDate) ? d.updatedAt.toDate().toLocaleString() : "";
+        tr.innerHTML = `<td>${i}</td><td>${d.name||""}</td><td>${d.mobile||""}</td><td>${d.bestScore||0}</td><td>${d.attempts||0}</td><td>${dateStr}</td>`;
+        tbody.appendChild(tr);
+      });
+      if(i===0) tbody.innerHTML = "<tr><td colspan='6'>No scores yet. Be the first!</td></tr>";
+    }catch(err){
+      console.error(err);
+      $("#boardTable tbody").innerHTML = "<tr><td colspan='6'>Failed to load leaderboard.</td></tr>";
+    }
+  }
+
+  // reflect saved user if present
+  if(user.name && user.mobile){
+    $("#whoami").textContent = `${user.name} (${user.mobile})`;
+    loginMsg.textContent = "Logged in. You can start the quiz.";
+    logoutBtn.classList.remove("hide");
+  }
+</script>
+
+
+</body>
+</html>
